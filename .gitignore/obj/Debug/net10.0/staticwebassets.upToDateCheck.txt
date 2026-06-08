@@ -1,7 +1,0 @@
-wwwroot\Foo.html
-wwwroot\Images\Image3.png
-wwwroot\Images\Image2.png
-wwwroot\Images\Image1.png
-wwwroot\default.html
-D:\Projects\ASP.Net Practice Project\EmployeeManagement\EmployeeManagement\wwwroot\Foo.html
-D:\Projects\ASP.Net Practice Project\EmployeeManagement\EmployeeManagement\wwwroot\default.html
