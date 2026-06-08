@@ -1,5 +1,0 @@
-wwwroot\Foo.html
-wwwroot\Image1.png
-wwwroot\Image2.png
-wwwroot\Image3.png
-D:\Projects\EmployeeManagement\EmployeeManagement\wwwroot\Foo.html
