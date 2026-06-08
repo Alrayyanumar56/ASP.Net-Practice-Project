@@ -25,7 +25,15 @@ app.Use(async (context, next) =>
    );
 */
 
+/*DefaultFilesOptions defaultFilesOptions = new DefaultFilesOptions();
+defaultFilesOptions.DefaultFileNames.Clear();
+defaultFilesOptions.DefaultFileNames.Add("foo");
+app.UseDefaultFiles(defaultFilesOptions);
+app.UseStaticFiles();*/
 
+FileServerOptions fileServerOptions = new FileServerOptions();
+fileServerOptions.DefaultFilesOptions.DefaultFileNames.Add("foo.html");
+app.UseFileServer(fileServerOptions);
 
 
 app.Run(async (context) => {
