@@ -3,8 +3,18 @@ using System.Diagnostics.Eventing.Reader;
 var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
 // logger=app.Logger;
+/*
+DeveloperExceptionPageOptions developerExceptionPageOptions = new DeveloperExceptionPageOptions()
+{
+    SourceCodeLineCount=1
+};*/
 
-app.UseDeveloperExceptionPage();
+
+if (app.Environment.IsDevelopment())
+{ 
+    app.UseDeveloperExceptionPage(); 
+}
+
 
 /*
  * Currently not needed implemented to understand middleware
@@ -29,15 +39,18 @@ app.Use(async (context, next) =>
 defaultFilesOptions.DefaultFileNames.Clear();
 defaultFilesOptions.DefaultFileNames.Add("foo");
 app.UseDefaultFiles(defaultFilesOptions);
-app.UseStaticFiles();*/
+app.UseStaticFiles();
 
 FileServerOptions fileServerOptions = new FileServerOptions();
 fileServerOptions.DefaultFilesOptions.DefaultFileNames.Add("foo.html");
 app.UseFileServer(fileServerOptions);
+*/
+//app.UseFileServer();
 
 
 app.Run(async (context) => {
-    await context.Response.WriteAsync("Hello World!");
+   // throw new Exception("Some error processing the request");
+    await context.Response.WriteAsync("Hosting Enviroment: "+app.Environment.EnvironmentName);
 });
 
 /*app.MapGet("/", (IConfiguration config) =>
