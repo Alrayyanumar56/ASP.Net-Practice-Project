@@ -1,13 +1,31 @@
 using System.Diagnostics.Eventing.Reader;
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddControllersWithViews();
+var app = builder.Build();
 
-void ConfigureServices(IServiceCollection services)
-{
-    services.AddMvc();
+
+if (app.Environment.IsDevelopment())
+{ 
+    app.UseDeveloperExceptionPage(); 
 }
 
+app.UseStaticFiles();
+app.MapDefaultControllerRoute();
 
-var builder = WebApplication.CreateBuilder(args);
-var app = builder.Build();
+
+app.Run(async (context) => {
+   // throw new Exception("Some error processing the request");
+    await context.Response.WriteAsync("Hello World!");
+});
+
+
+app.Run();
+
+
+
+
+
+
 // logger=app.Logger;
 /*
 DeveloperExceptionPageOptions developerExceptionPageOptions = new DeveloperExceptionPageOptions()
@@ -17,10 +35,10 @@ DeveloperExceptionPageOptions developerExceptionPageOptions = new DeveloperExcep
 
 
 
-if (app.Environment.IsDevelopment())
-{ 
-    app.UseDeveloperExceptionPage(); 
-}
+/*app.MapGet("/", (IConfiguration config) =>
+{
+    return config["MyKey"];
+});*/
 
 
 /*
@@ -53,17 +71,3 @@ fileServerOptions.DefaultFilesOptions.DefaultFileNames.Add("foo.html");
 app.UseFileServer(fileServerOptions);
 */
 //app.UseFileServer();
-
-
-app.Run(async (context) => {
-   // throw new Exception("Some error processing the request");
-    await context.Response.WriteAsync("Hosting Enviroment: "+app.Environment.EnvironmentName);
-});
-
-/*app.MapGet("/", (IConfiguration config) =>
-{
-    return config["MyKey"];
-});*/
-app.Run();
-
-
