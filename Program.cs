@@ -13,10 +13,6 @@ app.UseStaticFiles();
 app.MapDefaultControllerRoute();
 
 
-app.Run(async (context) => {
-   // throw new Exception("Some error processing the request");
-    await context.Response.WriteAsync("Hello World!");
-});
 
 
 app.Run();
