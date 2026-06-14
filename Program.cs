@@ -1,5 +1,11 @@
 using System.Diagnostics.Eventing.Reader;
 
+void ConfigureServices(IServiceCollection services)
+{
+    services.AddMvc();
+}
+
+
 var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
 // logger=app.Logger;
@@ -8,6 +14,7 @@ DeveloperExceptionPageOptions developerExceptionPageOptions = new DeveloperExcep
 {
     SourceCodeLineCount=1
 };*/
+
 
 
 if (app.Environment.IsDevelopment())
