@@ -2,21 +2,21 @@
 {
     public class MockEmployeeRepository : IEmployeeRepository
     {
-        private List<Employee> _employeesList;
+        private List<Employee> _employees;
 
         public MockEmployeeRepository() 
         {
-            _employeesList = new List<Employee>()
+            _employees = new List<Employee>()
             {
-                new Employee() {id=1,name="Ali",Department="IT",Email="Nigger@gmail.com"},
-                new Employee() {id=2,name="Ahmed",Department="HR",Email="Nigger2@gmail.com"},
-                new Employee() {id=3,name="Sara",Department="Sales",Email="Nigger3@gmail.com"},
-                new Employee() {id=4,name="Shahid",Department="Marketing",Email="Nigger4@gmail.com"}
+                new Employee(){id=1,Name="Ali",Department="IT",Email="aryanumar56@gmail.com"},
+                new Employee(){id=2,Name="Ahmed",Department="HR",Email="aryanumar567@gmail.com"},
+                new Employee(){id=3,Name="Sara",Department="Sales",Email="aryanumar5678@gmail.com"},
+                new Employee(){id=4,Name="Aqeel",Department="Marketing",Email="aryanumar56789@gmail.com"}
             };
         }
-        public Employee GetEmployee(int id)
+        Employee IEmployeeRepository.GetEmployee(int id)
         {
-            return _employeesList.FirstOrDefault(e=> e.id== id);
+            throw new NotImplementedException();
         }
     }
 }

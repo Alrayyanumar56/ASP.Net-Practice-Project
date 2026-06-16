@@ -3,16 +3,19 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace EmployeeManagement.Controllers
 {
-    public class HomeController:Controller  
+    public class HomeController : Controller
     {
         private IEmployeeRepository _employeeRepository;
-        public HomeController (IEmployeeRepository employeeRepository)
+        public HomeController(IEmployeeRepository employeeRepository)
         {
-            _employeeRepository = employeeRepository;
-    }
+           _employeeRepository = employeeRepository;
+        }
         public String Index()
         {
-            return _employeeRepository.GetEmployee(1).name;
+            return _employeeRepository.GetEmployee(1).Name;
         }
     }
+
 }
+
+
