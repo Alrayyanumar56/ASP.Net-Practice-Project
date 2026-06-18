@@ -16,7 +16,7 @@
         }
         Employee IEmployeeRepository.GetEmployee(int id)
         {
-            throw new NotImplementedException();
+            return _employees.FirstOrDefault(e=> e.id==id);
         }
     }
 }

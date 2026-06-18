@@ -1,6 +1,8 @@
+using EmployeeManagement.Models;
 using System.Diagnostics.Eventing.Reader;
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews().AddXmlSerializerFormatters();
+builder.Services.AddSingleton<IEmployeeRepository, MockEmployeeRepository>();
 var app = builder.Build();
 
 
@@ -11,6 +13,8 @@ if (app.Environment.IsDevelopment())
 
 app.UseStaticFiles();
 app.MapDefaultControllerRoute();
+
+
 
 
 
