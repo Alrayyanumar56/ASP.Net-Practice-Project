@@ -1,0 +1,26 @@
+﻿@model IEnumerable<EmployeeManagement.Models.Employee>
+
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshmtl";
+    ViewBag.Title = "Employee Home";
+}
+        <table>
+            <thead>
+                <tr>
+                    <td>Name</td>
+                    <td>Email</td>
+                    <td>Department</td>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var Employee in Model)
+                {
+                    <tr>
+                        <td>@Employee.Name</td>
+                        <td>@Employee.Email</td>
+                        <td>@Employee.Department</td>
+                    </tr>
+                }
+            </tbody>
+        </table>

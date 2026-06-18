@@ -14,6 +14,12 @@
                 new Employee(){id=4,Name="Aqeel",Department="Marketing",Email="aryanumar56789@gmail.com"}
             };
         }
+
+        public IEnumerable<Employee> GetAllEmployee()
+        {
+            return _employees;
+        }
+
         Employee IEmployeeRepository.GetEmployee(int id)
         {
             return _employees.FirstOrDefault(e=> e.id==id);
