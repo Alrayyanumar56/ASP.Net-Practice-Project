@@ -1,7 +1,8 @@
 using EmployeeManagement.Models;
+using Microsoft.Extensions.FileSystemGlobbing.Internal.Patterns;
 using System.Diagnostics.Eventing.Reader;
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddControllersWithViews().AddXmlSerializerFormatters();
+builder.Services.AddControllersWithViews();
 builder.Services.AddSingleton<IEmployeeRepository, MockEmployeeRepository>();
 var app = builder.Build();
 
@@ -12,7 +13,10 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseStaticFiles();
-app.MapDefaultControllerRoute();
+
+app.MapControllerRoute(
+    name: "Default",
+    pattern: "{Controller=Home}/{action=Index}/{id?}");
 
 
 
