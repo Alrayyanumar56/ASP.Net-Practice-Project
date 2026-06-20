@@ -2,24 +2,23 @@
 
 
 @{
-    ViewBag.Title = "Employee Home";
+    ViewBag.Title = "Employee List";
 }
-        <table>
-            <thead>
-                <tr>
-                    <td>Name</td>
-                    <td>Email</td>
-                    <td>Department</td>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var Employee in Model)
-                {
-                    <tr>
-                        <td>@Employee.Name</td>
-                        <td>@Employee.Email</td>
-                        <td>@Employee.Department</td>
-                    </tr>
-                }
-            </tbody>
-        </table>
+       <div class="card-deck">
+           @foreach (var employee in Model)
+    {
+        <div class="card m-3">
+            <div class="card-header">
+                <h3>@employee.Name</h3>
+                <div>
+                    <img class="card-img-top" src="~/Images/employee.png">
+                    <div class="card-footer text-center">
+                        <a href="#" class="btn btn-primary">View</a>
+                        <a href="#" class="btn btn-primary">edit</a>
+                        <a href="#" class="btn btn-danger">Delete</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
