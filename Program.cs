@@ -15,11 +15,11 @@ if (app.Environment.IsDevelopment())
 app.UseStaticFiles();
 
 app.MapControllerRoute(
-    name: "Default",
-    pattern: "{Controller=Home}/{action=Index}/{id?}");
+  name: "Default",
+pattern: "{Controller=Home}/{action=Index}/{id?}");
 
 
-
+app.MapControllers();
 
 
 
