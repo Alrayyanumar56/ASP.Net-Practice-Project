@@ -12,8 +12,8 @@
                 <h3>@employee.Name</h3>
                 <div>
                     <img class="card-img-top" src="~/Images/employee.png">
-                    <div class="card-footer text-center">
-                        <a href="#" class="btn btn-primary">View</a>
+                    <div class="card-footer text-center"> 
+                        <a asp-controller ="Home" asp-action="Details" asp-route-id="@employee.id" class="btn btn-primary">View</a>
                         <a href="#" class="btn btn-primary">edit</a>
                         <a href="#" class="btn btn-danger">Delete</a>
                     </div>
