@@ -27,18 +27,30 @@ namespace EmployeeManagement.Controllers
         {
             HomeDetailsViewModel homeDetailsViewModel = new HomeDetailsViewModel()
             {
-                Employee = _employeeRepository.GetEmployee(id??1),
+                Employee = _employeeRepository.GetEmployee(id ?? 1),
                 PageTitle = "Employee Details"
             };
             return View(homeDetailsViewModel);
         }
-
+        [HttpGet]
         public ViewResult Create()
         {
             return View();
         }
-    }
+        [HttpPost]
+        public RedirectToActionResult Create(Employee employee)
+        { 
+        Employee newemp = _employeeRepository.AddEmp(employee);
+           return RedirectToAction("Details", new {id=newemp.id});
+        }
 
-}
+        [HttpDelete]
+        public RedirectToActionResult Delete(int id)
+        {
+            _employeeRepository.DeleteEmp(id);
+            return RedirectToAction("Index");
+        }
+}}
+
 
 

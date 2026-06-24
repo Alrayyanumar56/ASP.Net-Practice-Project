@@ -1,4 +1,6 @@
-﻿namespace EmployeeManagement.Models
+﻿using Microsoft.AspNetCore.Mvc;
+
+namespace EmployeeManagement.Models
 {
     public class MockEmployeeRepository : IEmployeeRepository
     {
@@ -14,6 +16,28 @@
                 new Employee(){id=4,Name="Aqeel",Department=dept.Marketing,Email="aryanumar56789@gmail.com"}
             };
         }
+
+        public Employee AddEmp(Employee employee)
+        {
+            employee.id = _employees.Max(e=> e.id) + 1;
+            _employees.Add(employee);
+            return employee;
+        }
+
+        public String DeleteEmp(int id)
+        {
+            Employee DeleteEmp = _employees.FirstOrDefault(e => e.id == id);
+            if(DeleteEmp != null)
+            {
+                _employees.Remove(DeleteEmp);
+                return "Deleted";
+            }
+            else
+            {
+                return "Id Not Found";
+            }    
+        }
+        
 
         public IEnumerable<Employee> GetAllEmployee()
         {

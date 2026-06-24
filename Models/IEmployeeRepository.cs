@@ -1,8 +1,14 @@
-﻿namespace EmployeeManagement.Models
+﻿using Microsoft.AspNetCore.Mvc;
+
+namespace EmployeeManagement.Models
 {
     public interface IEmployeeRepository
     {
         Employee GetEmployee(int id);
         IEnumerable<Employee> GetAllEmployee();
+
+        Employee AddEmp(Employee employee);
+
+        String DeleteEmp(int id);
     }
 }
