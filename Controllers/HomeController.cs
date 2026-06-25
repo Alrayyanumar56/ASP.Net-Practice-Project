@@ -1,6 +1,8 @@
 ﻿using EmployeeManagement.Models;
 using EmployeeManagement.ViewModel;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 
 namespace EmployeeManagement.Controllers
 {
@@ -38,10 +40,14 @@ namespace EmployeeManagement.Controllers
             return View();
         }
         [HttpPost]
-        public RedirectToActionResult Create(Employee employee)
-        { 
-        Employee newemp = _employeeRepository.AddEmp(employee);
-           return RedirectToAction("Details", new {id=newemp.id});
+        public IActionResult Create(Employee employee)
+        {
+            if (ModelState.IsValid)
+            {
+                Employee newemp = _employeeRepository.AddEmp(employee);
+                return RedirectToAction("Details", new { id = newemp.id });
+            }
+            return View();
         }
 
         [HttpDelete]
