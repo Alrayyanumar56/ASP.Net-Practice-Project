@@ -9,7 +9,8 @@ namespace EmployeeManagement.Models
         [MaxLength(50,ErrorMessage ="Names Max Length cant exceed 50")]
         [Display(Name="Employee Name")]
         public String Name { get; set; }
-        public dept Department { get; set; }
+        [Required]
+        public dept? Department { get; set; }
         [Required]
         [RegularExpression(@"^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$",
             ErrorMessage="Invalid Email Format")]
