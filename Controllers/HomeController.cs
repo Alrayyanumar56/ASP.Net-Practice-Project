@@ -45,7 +45,7 @@ namespace EmployeeManagement.Controllers
             if (ModelState.IsValid)
             {
                 Employee newemp = _employeeRepository.AddEmp(employee);
-                return RedirectToAction("Details", new { id = newemp.id });
+               // return RedirectToAction("Details", new { id = newemp.id });
             }
             return View();
         }
