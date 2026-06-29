@@ -1,7 +1,12 @@
 using EmployeeManagement.Models;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.FileSystemGlobbing.Internal.Patterns;
+using Microsoft.Extensions.Options;
 using System.Diagnostics.Eventing.Reader;
+
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddDbContextPool<AppDBContext>(options=>
+options.UseSqlServer(builder.Configuration.GetConnectionString("EmployeeDBConnection")));
 builder.Services.AddControllersWithViews();
 builder.Services.AddSingleton<IEmployeeRepository, MockEmployeeRepository>();
 var app = builder.Build();
@@ -17,11 +22,6 @@ app.UseStaticFiles();
 app.MapControllerRoute(
   name: "Default",
 pattern: "{Controller=Home}/{action=Index}/{id?}");
-
-
-app.MapControllers();
-
-
 
 app.Run();
 
