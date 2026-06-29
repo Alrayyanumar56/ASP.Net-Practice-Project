@@ -24,24 +24,32 @@ namespace EmployeeManagement.Models
             return employee;
         }
 
-        public String DeleteEmp(int id)
+        public Employee DeleteEmp(int id)
         {
             Employee DeleteEmp = _employees.FirstOrDefault(e => e.id == id);
-            if(DeleteEmp != null)
+            if (DeleteEmp!=null)
             {
                 _employees.Remove(DeleteEmp);
-                return "Deleted";
             }
-            else
-            {
-                return "Id Not Found";
-            }    
+            return DeleteEmp;
         }
-        
 
         public IEnumerable<Employee> GetAllEmployee()
         {
             return _employees;
+        }
+
+        public Employee UpdateEmp(Employee Emp)
+        {
+            Employee UpdateEmp = _employees.FirstOrDefault(e => e.id==Emp.id);
+            if (UpdateEmp != null)
+            {
+                UpdateEmp.Name = Emp.Name;
+                UpdateEmp.Email = Emp.Email;
+                UpdateEmp.Department = Emp.Department;
+                UpdateEmp.id = Emp.id
+            }
+            return UpdateEmp;
         }
 
         Employee IEmployeeRepository.GetEmployee(int id)

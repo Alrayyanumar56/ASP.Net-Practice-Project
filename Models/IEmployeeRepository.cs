@@ -9,6 +9,8 @@ namespace EmployeeManagement.Models
 
         Employee AddEmp(Employee employee);
 
-        String DeleteEmp(int id);
+        Employee DeleteEmp(int id);
+
+        Employee UpdateEmp(Employee UpdateEmp);
     }
 }
