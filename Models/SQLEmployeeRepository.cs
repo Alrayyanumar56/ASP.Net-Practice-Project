@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿  using Microsoft.EntityFrameworkCore;
 
 namespace EmployeeManagement.Models
 {
@@ -41,13 +41,16 @@ namespace EmployeeManagement.Models
 
         public Employee UpdateEmp(Employee UpdateEmp)
         {
-            context.Employees.Find(UpdateEmp);
-            if(UpdateEmp != null)
-            {
-                context.Employees.Update(UpdateEmp); 
+           Employee employee = context.Employees.Find(UpdateEmp.id);
+            if(employee != null) {
+                employee.id = UpdateEmp.id;
+                employee.Name = UpdateEmp.Name;
+                employee.Email = UpdateEmp.Email;
+                employee.Department = UpdateEmp.Department;
+
                 context.SaveChanges();
             }
-            return UpdateEmp;
+            return employee;
         }
     }
 }
