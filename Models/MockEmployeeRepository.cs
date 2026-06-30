@@ -47,7 +47,7 @@ namespace EmployeeManagement.Models
                 UpdateEmp.Name = Emp.Name;
                 UpdateEmp.Email = Emp.Email;
                 UpdateEmp.Department = Emp.Department;
-                UpdateEmp.id = Emp.id
+                UpdateEmp.id = Emp.id;
             }
             return UpdateEmp;
         }
