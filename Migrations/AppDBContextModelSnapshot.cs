@@ -45,21 +45,7 @@ namespace EmployeeManagement.Migrations
 
                     b.ToTable("Employees");
 
-                    b.HasData(
-                        new
-                        {
-                            id = 1,
-                            Department = 2,
-                            Email = "Rose@gmail.com",
-                            Name = "Rose"
-                        },
-                        new
-                        {
-                            id = 2,
-                            Department = 3,
-                            Email = "Khurram@gmail.com",
-                            Name = "Khurram"
-                        });
+
                 });
 #pragma warning restore 612, 618
         }
