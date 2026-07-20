@@ -15,5 +15,6 @@ namespace EmployeeManagement.Models
         [RegularExpression(@"^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$",
             ErrorMessage="Invalid Email Format")]
         public String Email{ get; set; }
+        public string PhotoPath { get; set; }
     };
 }
