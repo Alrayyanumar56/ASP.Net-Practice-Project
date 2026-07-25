@@ -3,6 +3,7 @@ using EmployeeManagement.ViewModel;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+using Microsoft.Extensions.Hosting.Internal;
 
 namespace EmployeeManagement.Controllers
 {
@@ -11,10 +12,13 @@ namespace EmployeeManagement.Controllers
     public class HomeController : Controller
     {
         private readonly IEmployeeRepository _employeeRepository;
-        public HomeController(IEmployeeRepository employeeRepository)
+        private readonly IWebHostEnvironment hostEnvironment;
+        public HomeController(IEmployeeRepository employeeRepository, IWebHostEnvironment hostingEnvironment)
         {
             _employeeRepository = employeeRepository;
+            this.hostEnvironment= hostingEnvironment;
         }
+        
 
         //[Route("/")]
         //[Route("~/Home")]
@@ -40,11 +44,16 @@ namespace EmployeeManagement.Controllers
             return View();
         }
         [HttpPost]
-        public IActionResult Create(Employee employee)
+        public IActionResult Create(EmployeeCreateViewModel model)
         {
             if (ModelState.IsValid)
             {
-                Employee newemp = _employeeRepository.AddEmp(employee);
+                if (model.Photo != null)
+                {
+                   String UploadFiles= Path.Combine(hostEnvironment.WebRootPath, "Images");
+                }
+                    Employee newemp = _employeeRepository.AddEmp(employee);
+                
                // return RedirectToAction("Details", new { id = newemp.id });
             }
             return View();

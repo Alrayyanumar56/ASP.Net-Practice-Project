@@ -49,7 +49,11 @@
     </nav>
     <div>
         @RenderBody()
-    </div>
+    </div>  
+@if (IsSectionDefined("Scripts"))
+{
+    @RenderSection("Scripts", required: true)
+}
     </div>
 </body>
 </html>
