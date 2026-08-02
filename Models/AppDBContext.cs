@@ -15,6 +15,7 @@ namespace EmployeeManagement.Models
         }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            base.OnModelCreating(modelBuilder);
             modelBuilder.Entity<Employee>().HasData(
                 new Employee
                 {

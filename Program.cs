@@ -1,4 +1,5 @@
 using EmployeeManagement.Models;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.FileSystemGlobbing.Internal.Patterns;
 using Microsoft.Extensions.Options;
@@ -9,6 +10,8 @@ builder.Services.AddDbContextPool<AppDBContext>(options=>
 options.UseSqlServer(builder.Configuration.GetConnectionString("EmployeeDBConnection")));
 builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<IEmployeeRepository, SQLEmployeeRepository>();
+builder.Services.AddIdentity<IdentityUser, IdentityRole>()
+    .AddEntityFrameworkStores<AppDBContext>();
 var app = builder.Build();
 
 
@@ -18,7 +21,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseStaticFiles();
-
+app.UseAuthentication();
 app.MapControllerRoute(
   name: "Default",
 pattern: "{Controller=Home}/{action=Index}/{id?}");
