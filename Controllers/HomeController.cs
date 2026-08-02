@@ -3,7 +3,6 @@ using EmployeeManagement.ViewModel;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
-using Microsoft.Extensions.Hosting.Internal;
 
 namespace EmployeeManagement.Controllers
 {
@@ -12,13 +11,10 @@ namespace EmployeeManagement.Controllers
     public class HomeController : Controller
     {
         private readonly IEmployeeRepository _employeeRepository;
-        private readonly IWebHostEnvironment hostEnvironment;
-        public HomeController(IEmployeeRepository employeeRepository, IWebHostEnvironment hostingEnvironment)
+        public HomeController(IEmployeeRepository employeeRepository)
         {
             _employeeRepository = employeeRepository;
-            this.hostEnvironment= hostingEnvironment;
         }
-        
 
         //[Route("/")]
         //[Route("~/Home")]
@@ -44,17 +40,12 @@ namespace EmployeeManagement.Controllers
             return View();
         }
         [HttpPost]
-        public IActionResult Create(EmployeeCreateViewModel model)
+        public IActionResult Create(Employee employee)
         {
             if (ModelState.IsValid)
             {
-                if (model.Photo != null)
-                {
-                   String UploadFiles= Path.Combine(hostEnvironment.WebRootPath, "Images");
-                }
-                    Employee newemp = _employeeRepository.AddEmp(employee);
-                
-               // return RedirectToAction("Details", new { id = newemp.id });
+                Employee newemp = _employeeRepository.AddEmp(employee);
+                // return RedirectToAction("Details", new { id = newemp.id });
             }
             return View();
         }
@@ -65,7 +56,8 @@ namespace EmployeeManagement.Controllers
             _employeeRepository.DeleteEmp(id);
             return RedirectToAction("Index");
         }
-}}
+    }
+}
 
 
 
