@@ -1,12 +1,13 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 
 namespace EmployeeManagement.Models
 {
-    public class AppDBContext:DbContext 
-    {
+    public class AppDBContext:IdentityDbContext{
         public AppDBContext(DbContextOptions<AppDBContext> options) : base(options)
         { 
+
         }
         public DbSet<Employee> Employees
         {
