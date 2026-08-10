@@ -14,6 +14,7 @@ namespace EmployeeManagement.ViewModel
         public string Password { get; set; }
 
         [Required]
+        [DataType(DataType.Password)]
         [Compare ("Password", ErrorMessage ="Passwords dont match")]
         public string ConfirmPassword { get; set; }
     }   
