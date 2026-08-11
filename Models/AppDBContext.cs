@@ -4,7 +4,8 @@ using Microsoft.EntityFrameworkCore.ChangeTracking;
 
 namespace EmployeeManagement.Models
 {
-    public class AppDBContext:IdentityDbContext{
+    public class AppDBContext:IdentityDbContext<ApplicationUser>
+    {
         public AppDBContext(DbContextOptions<AppDBContext> options) : base(options)
         { 
 

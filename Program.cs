@@ -10,7 +10,7 @@ builder.Services.AddDbContextPool<AppDBContext>(options=>
 options.UseSqlServer(builder.Configuration.GetConnectionString("EmployeeDBConnection")));
 builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<IEmployeeRepository, SQLEmployeeRepository>();
-builder.Services.AddIdentity<IdentityUser, IdentityRole>()
+builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
     .AddEntityFrameworkStores<AppDBContext>();
 var app = builder.Build();
 
