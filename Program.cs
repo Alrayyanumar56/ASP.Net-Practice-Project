@@ -22,6 +22,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseStaticFiles();
 app.UseAuthentication();
+app.UseAuthorization();
 app.MapControllerRoute(
   name: "Default",
 pattern: "{Controller=Home}/{action=Index}/{id?}");

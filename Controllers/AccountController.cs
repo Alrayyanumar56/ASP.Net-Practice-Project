@@ -1,4 +1,5 @@
 ﻿using EmployeeManagement.ViewModel;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
@@ -15,11 +16,13 @@ namespace EmployeeManagement.Controllers
             this.signInManager = signInManager;
         }
         [HttpGet]
+        
         public IActionResult Register()
         {
             return View();
         }
         [HttpPost]
+        
         public async Task<IActionResult> Register(RegisterViewModel model)
         {
             if (ModelState.IsValid)
@@ -45,6 +48,7 @@ namespace EmployeeManagement.Controllers
             return View();
         }
         [HttpGet]
+        
         public IActionResult login()
         {
             return View();
