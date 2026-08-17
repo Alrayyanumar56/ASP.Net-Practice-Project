@@ -32,6 +32,7 @@ namespace EmployeeManagement.Controllers
                 {
                     UserName = model.Email,
                     Email = model.Email,
+                    city=model.city
                 };
                 var result = await userManager.CreateAsync(user, model.Password);
                 if (result.Succeeded)
